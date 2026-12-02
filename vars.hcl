@@ -24,7 +24,7 @@ variable "VIPS_VERSION" {
 }
 variable "VIPS_PREV_VERSION" {
     # renovate: datasource=github-releases depName=libvips/libvips-prev versioning=semver
-    default = "8.17.3"
+    default = "8.18.8"
 }
 variable "PHP_VIPS_VERSION" {
     # renovate: datasource=github-tags depName=libvips/php-vips versioning=semver
