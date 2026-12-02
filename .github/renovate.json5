@@ -61,7 +61,7 @@
             ],
             "overridePackageName": "libvips/libvips",
             // renovate: datasource=github-releases depName=libvips/libvips versioning=semver-partial
-            "allowedVersions": "<8.18"
+            "allowedVersions": "<8.19"
         }
     ],
     "labels": [
