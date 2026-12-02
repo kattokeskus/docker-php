@@ -29,3 +29,10 @@ if [[ -f "${test_file}" ]] \
 [%d] [Step Debug] INFO: Connecting to localhost: yes' "${test_file}"
   grep -q 'Connecting to localhost' "${test_file}"
 fi
+
+# A parallel test can hold the lock on the shared trace.%c file, and Xdebug
+# then adds a random suffix to the trace file name
+test_file="${tests_dir}/tracing/start_trace.phpt"
+if [[ -f "${test_file}" ]]; then
+  sed -i 's/^%strace\.%d\.xt$/%strace.%d%S.xt/' "${test_file}"
+fi
