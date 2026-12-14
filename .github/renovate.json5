@@ -59,6 +59,17 @@
             "allowedVersions": "<8.7.0"
         },
         {
+            "description": "Extensions in EXCLUDED_EXTENSIONS of vars-8.6.hcl, remove one from both once it supports PHP 8.6",
+            "matchDepNames": [
+                "apcu",
+                "imagick",
+                "redis",
+                "xdebug",
+                "NoiseByNorthwest/php-spx"
+            ],
+            "prHeader": "> [!IMPORTANT]\n> This extension is not built for PHP 8.6 yet. Check whether {{{depName}}} {{{newVersion}}} supports PHP 8.6. If it does, enable it: remove it from `EXCLUDED_EXTENSIONS` in `vars-8.6.hcl` and from this rule in `.github/renovate.json5`."
+        },
+        {
             "description": "pecl version extractor",
             "matchDatasources": [
                 "custom.pecl"

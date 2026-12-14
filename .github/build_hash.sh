@@ -81,9 +81,7 @@ if [[ -z "$EXTENSION" ]]; then
 fi
 
 ext_version_var=$(echo "$EXTENSION" | tr '-' '_' | tr '[:lower:]' '[:upper:]')_VERSION
-# vars-<minor>.hcl may override the extension version from vars.hcl
-ext_version="$(./.github/hcl_get_variable.sh "vars-${INPUT_PHP_VERSION}.hcl" $ext_version_var 2>/dev/null \
-    || ./.github/hcl_get_variable.sh vars.hcl $ext_version_var 2>/dev/null || true)"
+ext_version="$(./.github/hcl_get_variable.sh vars.hcl $ext_version_var 2>/dev/null || true)"
 if [[ -z "$ext_version" ]]; then
     ext_version_var="PHP_VERSION"
     ext_version="${PHP_VERSION}"

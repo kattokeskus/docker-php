@@ -77,8 +77,8 @@ ghcr.io/kattokeskus/docker-php/ext/redis:6.3.0-php8.4.17-trixie
 ghcr.io/kattokeskus/docker-php/ext/redis:6.3.0-php8.4.17-trixie-nts
 ghcr.io/kattokeskus/docker-php/ext/redis:6.3.0-php8.4.17-trixie-zts
 ghcr.io/kattokeskus/docker-php/ext/xdebug:3.5.0-php8.5.1-trixie-zts
-ghcr.io/kattokeskus/docker-php/ext/redis:6.4.0RC1-php8.6.0-trixie
-ghcr.io/kattokeskus/docker-php/ext/redis:6.4.0RC1-php8.6.0-trixie-nts
+ghcr.io/kattokeskus/docker-php/ext/mbstring:8.6.0-php8.6.0-trixie
+ghcr.io/kattokeskus/docker-php/ext/mbstring:8.6.0-php8.6.0-trixie-nts
 ```
 
 ## PHP-FPM Images
@@ -101,7 +101,7 @@ ghcr.io/kattokeskus/docker-php/php-fpm:<minor>-<variant>
 - The default official PHP 8.6 images (cli, fpm, apache) are built thread-safe (ZTS), so the PHP 8.6 images without a thread safety suffix are ZTS, including the PHP-FPM image.
 - The NTS images are built on the official NTS variant `php:<php-version>-nts-<variant>` and tagged `-nts`. That variant exists for the CLI image only, so there is no NTS PHP-FPM image for PHP 8.6.
 - The official PHP 8.6 images no longer include `mbstring`, so it is available as an extension image for PHP 8.6.
-- Until stable releases support PHP 8.6, [vars-8.6.hcl](vars-8.6.hcl) pins pre-release versions of `apcu`, `imagick`, `redis`, `spx` and `xdebug`.
+- `apcu`, `imagick`, `redis`, `spx` and `xdebug` are not built for PHP 8.6 until a stable release supports it, see `EXCLUDED_EXTENSIONS` in [vars-8.6.hcl](vars-8.6.hcl).
 
 ## Available Extensions
 
