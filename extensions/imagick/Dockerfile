@@ -154,7 +154,11 @@ RUN mkdir -p /usr/src/php/ext \
     && rm imagick-${IMAGICK_VERSION}.tgz \
     && mv imagick-${IMAGICK_VERSION} imagick
 
-RUN cd /usr/src/php/ext/imagick \
+# PHP 8.6+ phpize ships libtool 2.5, which links every library in the
+# dependency_libs of ImageMagick's .la files and so needs the -dev package of
+# each delegate. Drop the .la files to link against the shared libraries only.
+RUN rm -f /usr/local/lib/libMagick*.la \
+    && cd /usr/src/php/ext/imagick \
     && phpize \
     && ./configure \
     --build `echo ${BUILDARCH} | sed -e 's#arm64#aarch64#' -e 's#amd64#x86_64#'`-none-linux \

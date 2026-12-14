@@ -13,3 +13,10 @@ for test_file in "${tests_dir}"/debugger/bug02424-*.phpt; do
     sed -i "s/^check_reqs('linux');$/check_reqs('linux; NTS');/" "${test_file}"
   fi
 done
+
+# A parallel test can hold the lock on the shared trace.%c file, and Xdebug
+# then adds a random suffix to the trace file name
+test_file="${tests_dir}/tracing/start_trace.phpt"
+if [[ -f "${test_file}" ]]; then
+  sed -i 's/^%strace\.%d\.xt$/%strace.%d%S.xt/' "${test_file}"
+fi
