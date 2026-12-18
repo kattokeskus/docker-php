@@ -1,6 +1,6 @@
 variable "PHP_VERSION" {
     # renovate: datasource=docker depName=docker.io/library/php versioning=semver
-    default = "8.5.13"
+    default = "8.5.14"
 }
 
 # Comma-separated extensions that are not built for PHP 8.5.
