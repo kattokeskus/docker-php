@@ -1,6 +1,6 @@
 variable "PHP_VERSION" {
     # renovate: datasource=docker depName=docker.io/library/php versioning=semver
-    default = "8.6.0"
+    default = "8.6.1"
 }
 
 # The default official PHP 8.6 images (cli, fpm, apache) are ZTS. NTS is the
