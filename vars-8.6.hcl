@@ -14,5 +14,5 @@ variable "PHP_DEFAULT_THREAD_SAFETY" {
 # pull requests: remove an extension here and from that rule in
 # .github/renovate.json5 once a release builds on PHP 8.6.
 variable "EXCLUDED_EXTENSIONS" {
-    default = "apcu,imagick,redis,spx,xdebug"
+    default = "imagick,redis,spx,xdebug"
 }

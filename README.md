@@ -101,7 +101,7 @@ ghcr.io/kattokeskus/docker-php/php-fpm:<minor>-<variant>
 - The default official PHP 8.6 images (cli, fpm, apache) are built thread-safe (ZTS), so the PHP 8.6 images without a thread safety suffix are ZTS, including the PHP-FPM image.
 - The NTS images are built on the official NTS variant `php:<php-version>-nts-<variant>` and tagged `-nts`. That variant exists for the CLI image only, so there is no NTS PHP-FPM image for PHP 8.6.
 - The official PHP 8.6 images no longer include `mbstring`, so it is available as an extension image for PHP 8.6.
-- `apcu`, `imagick`, `redis`, `spx` and `xdebug` are not built for PHP 8.6 until a stable release supports it, see `EXCLUDED_EXTENSIONS` in [vars-8.6.hcl](vars-8.6.hcl).
+- `imagick`, `redis`, `spx` and `xdebug` are not built for PHP 8.6 until a stable release supports it, see `EXCLUDED_EXTENSIONS` in [vars-8.6.hcl](vars-8.6.hcl).
 
 ## Available Extensions
 

@@ -1,6 +1,6 @@
 variable "APCU_VERSION" {
     # renovate: datasource=custom.pecl depName=apcu versioning=semver
-    default = "5.1.28"
+    default = "5.2.0"
 }
 variable "IMAGEMAGICK_VERSION" {
     # renovate: datasource=github-releases depName=ImageMagick/ImageMagick versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)$
