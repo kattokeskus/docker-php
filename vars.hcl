@@ -16,7 +16,7 @@ variable "IMAP_VERSION" {
 }
 variable "REDIS_VERSION" {
     # renovate: datasource=custom.pecl depName=redis versioning=semver
-    default = "6.3.0"
+    default = "6.4.0"
 }
 variable "VIPS_VERSION" {
     # renovate: datasource=github-releases depName=libvips/libvips versioning=semver
