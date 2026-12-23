@@ -62,7 +62,6 @@
             "description": "Extensions in EXCLUDED_EXTENSIONS of vars-8.6.hcl, remove one from both once it supports PHP 8.6",
             "matchDepNames": [
                 "imagick",
-                "redis",
                 "xdebug",
                 "NoiseByNorthwest/php-spx"
             ],
